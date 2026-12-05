@@ -60,6 +60,8 @@
     "8001": { "label": "Simuground · your agent", "onAutoForward": "openBrowser" },
     "8765": { "label": "MemoRizz playground (local)", "onAutoForward": "openBrowser" }
   },
+  // Anything else (notebook kernels' own ports, for one) stays out of the Ports panel.
+  "otherPortsAttributes": { "onAutoForward": "ignore" },
 
   "customizations": {
     // Only the README: Codespaces opens these in the text editor, so a
