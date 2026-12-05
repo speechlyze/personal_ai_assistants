@@ -48,6 +48,7 @@ personal_networking_agent_student.ipynb    the workshop: 18 TODOs to fill in, hi
 personal_networking_agent_complete.ipynb   the answer key — every cell filled in (the source of truth)
 docs/todo1.md … todo18.md                  a walkthrough + the exact solution for each TODO
 workshop_utils.py                          display and input plumbing only (no agent logic lives here)
+networking_instruction.md                  your agent's standing policy (Part 2.1 loads it; edit it to change the rules)
 scripts/
   build_student_notebook.py                regenerates the student notebook + docs from the complete one
   run_notebook.py                          runs a notebook unattended (a dry run before the session)
@@ -69,9 +70,9 @@ This repo is private, and the workshop pays for your codespace. You get in throu
 
 The notebook walks you through each of these in Part 1 (1.3–1.6), with a cell that shows which keys you already have. Doing them before the session saves you the wait.
 
-**At the workshop**, your host shares a LiveKit project, a Sentry project and a backup Tavily key, locked in this repo (`workshop_keys.locked`). Part 1.3 unlocks them with the passphrase announced in the room. So on the day you need two accounts of your own: OpenAI and Tavily.
+**At the workshop**, your host shares an OpenAI key and a LiveKit project, plus backup Tavily and Sentry keys, locked in this repo (`workshop_keys.locked`). Part 1.3 unlocks them with the passphrase announced in the room. So on the day you need one account of your own, Tavily, and a free Sentry account is worth the three minutes: it lets you open your agent's traces yourself (Part 6.2 walks you through it).
 
-**OpenAI** (required) — [platform.openai.com/api-keys](https://platform.openai.com/api-keys) → **Create new secret key**. The API is prepaid and separate from ChatGPT; a few dollars of credit is plenty.
+**OpenAI** (the workshop's key covers you on the day; your own for afterwards) — [platform.openai.com/api-keys](https://platform.openai.com/api-keys) → **Create new secret key**. The API is prepaid and separate from ChatGPT; a few dollars of credit is plenty.
 
 **Tavily** (required — internet access) — free, no credit card, and the coupon **`TECHLETES`** gives your account **8,000 credits**. One run of the notebook uses about 30–45.
 1. Sign up at [app.tavily.com](https://app.tavily.com).
@@ -89,7 +90,7 @@ With no LiveKit keys at all, Part 5 uses OpenAI's voice instead (turn by turn, n
 
 ## Run it in GitHub Codespaces (recommended)
 
-1. **Click Launch Codespace on the claim page** (or the badge above, once you've accepted the invite). The codespace is billed to the workshop's organisation, not to you. Under *Advanced options* Codespaces asks for the secrets listed below; at minimum set **`OPENAI_API_KEY`** and **`TAVILY_API_KEY`** (your own, with the `TECHLETES` coupon). Anything you skip, the notebook asks for in Part 1; LiveKit and Sentry come from the workshop passphrase.
+1. **Click Launch Codespace on the claim page** (or the badge above, once you've accepted the invite). The codespace is billed to the workshop's organisation, not to you. Under *Advanced options* Codespaces asks for the secrets listed below; at minimum set **`TAVILY_API_KEY`** (your own, with the `TECHLETES` coupon). Anything you skip, the notebook asks for in Part 1; OpenAI and LiveKit come from the workshop passphrase. Add `SENTRY_DSN` and `SENTRY_ORG` too if you made a Sentry account.
 2. **Wait for `✓ Setup complete.`** in the terminal (about two minutes: it installs `memorizz[voice,sentry,filesystem,ui]` from PyPI).
 3. **The student notebook opens by itself**, and two browser tabs open on the Simuground: **port 8000** → the world, live (`/simuground/watch`); **port 8001** → your agent's own page (`/simuground/mine`), where you talk to it after you publish. If your browser blocks the tabs, open them from the **Ports** panel.
 4. **Pick the kernel**: *Select Kernel ▸ Python Environments ▸ Python 3.12 (`/usr/local/bin/python`)*.
@@ -97,10 +98,10 @@ With no LiveKit keys at all, Part 5 uses OpenAI's voice instead (turn by turn, n
 
 | Secret | Needed for | Required? |
 |---|---|---|
-| `OPENAI_API_KEY` | The model and the embeddings behind memory search | ✅ |
+| `OPENAI_API_KEY` | The model and the embeddings behind memory search | ✅ (the workshop passphrase covers it on the day) |
 | `TAVILY_API_KEY` | Internet access — [app.tavily.com](https://app.tavily.com), coupon `TECHLETES` | ✅ (the workshop backup covers you in a pinch) |
 | `LIVEKIT_URL`, `LIVEKIT_API_KEY`, `LIVEKIT_API_SECRET` | Voice and live calls — a free [LiveKit Cloud](https://cloud.livekit.io) project | Workshop passphrase covers it on the day |
-| `SENTRY_DSN` (+ `SENTRY_ORG`) | Sending traces to [Sentry](https://sentry.io) | Workshop passphrase covers it on the day |
+| `SENTRY_DSN` (+ `SENTRY_ORG`) | Sending traces to your own [Sentry](https://sentry.io) project, so you can open them | Recommended; the workshop backup sends them to the host's Sentry instead |
 | `MEMORIZZ_CLOUD_KEY` | Your Simuground key `wk_…`, from the [claim page](https://platform.memorizz.dev/simuground/claim) | To publish |
 
 ## Run it locally
@@ -163,7 +164,7 @@ Each TODO in the student notebook is a cell with blanks (`...`) to fill in, hint
 - **Your agent's memory, printed in the notebook** — the persona it rewrote about you, the facts it filed (each with a source link), the conversation, the tool calls — and the same memory as plain JSON files in `agent_memory/`.
 - **A chat loop** where you talk to your agent from the notebook and watch its memory grow before you publish it.
 - **The proactive side**: a background prospection pass after each turn, a 🔔 notification hook, prospects that cite their sources, a level dial (`low` / `medium` / `high`), and an outbound message that **waits for your approval** no matter what.
-- **The MemoRizz playground** (Part 3.8, opens in a new tab): the local UI on the same store, to chat with your agent in the browser, inspect its memory and traces, or call it with the waveform button.
+- **The MemoRizz playground** (Part 3.9, opens in a new tab): the local UI on the same store, to chat with your agent in the browser, inspect its memory and traces, or call it with the waveform button.
 
 ## The Simuground
 
@@ -189,7 +190,7 @@ In the Simuground your agent runs on the workshop's model, starts with a fresh m
 |---|---|
 | `ModuleNotFoundError: memorizz` or the kernel picker is empty | The build hasn't finished — wait for `✓ Setup complete.`, then pick *Python 3.12 (`/usr/local/bin/python`)*. |
 | The agent says it can't browse after Part 4.2 | It said so earlier in the conversation and is staying consistent. Name the tool in your prompt (`open_web_page`), or rerun with a new `memory_id`. |
-| `RuntimeError: OPENAI_API_KEY is required` | Set it as a Codespaces secret (then rebuild) or paste it when asked. |
+| `RuntimeError: OPENAI_API_KEY is required` | Unlock the workshop keys in Part 1.3 (the passphrase), set your own as a Codespaces secret (then rebuild), or paste it when asked. |
 | Voice: `ready: False` | Set all three `LIVEKIT_*` values, or skip them — the notebook falls back to OpenAI voice. |
 | Prospection returned nothing | It happens on some passes. Tell your agent about another plan (7.3) and rerun; check `agent.prospection_status()["tokens_used_today"]`. |
 | `invalid_key` / `401` when publishing | Re-check you pasted the full `wk_…` key. |
@@ -247,11 +248,11 @@ Codespaces secrets don't help here: GitHub only copies them into codespaces of p
 python scripts/lock_workshop_keys.py --from ~/.memorizz/.env --expires 2026-12-31
 ```
 
-It reads `LIVEKIT_URL`, `LIVEKIT_API_KEY`, `LIVEKIT_API_SECRET`, `SENTRY_DSN`, `SENTRY_ORG` (shared) and `TAVILY_API_KEY` (a backup, used only when an attendee has no key of their own) from that file, asks for a passphrase (16+ characters), and writes `workshop_keys.locked`: AES-256-GCM under a scrypt-derived key, with the key names and expiry date authenticated. Commit that file, and say the passphrase in the room.
+It reads `OPENAI_API_KEY`, `LIVEKIT_URL`, `LIVEKIT_API_KEY`, `LIVEKIT_API_SECRET` (shared: set for everyone who unlocks) and `TAVILY_API_KEY`, `SENTRY_DSN`, `SENTRY_ORG` (backups: used only when an attendee presses Enter instead of using their own) from that file, asks for a passphrase (16+ characters), and writes `workshop_keys.locked`: AES-256-GCM under a scrypt-derived key, with the key names and expiry date authenticated. Commit that file, and say the passphrase in the room.
 
 Anyone with the passphrase can read every key in the file, so treat it as handing the keys out:
 
-- Use keys made for the workshop (a separate Tavily key, a separate LiveKit key), not your everyday ones.
+- Use keys made for the workshop (a separate OpenAI key with a usage limit, a separate Tavily key, a separate LiveKit key), not your everyday ones. If you lock an everyday key, rotate it straight after the session.
 - Keep Tavily's *pay as you go* on, or the account drops to 100 requests a minute for the whole room.
 - After the session: revoke or rotate every key in the file, then delete it.
 

@@ -21,7 +21,10 @@ if receipt:
     agent.add_tool(cloud.meetings_tool())
     agent.with_prospection("low", scan_tools=("simuground_meetings",), token_budget_per_day=400_000)
     follow_ups = agent.prospect(memory_id=OWNER_MEMORY_ID, force=True)
-    wu.show_prospects(follow_ups or agent.prospects(memory_id=OWNER_MEMORY_ID, status="proposed"), "Follow-ups from the Simuground")
+    if follow_ups:
+        wu.show_prospects(follow_ups, "Follow-ups from the Simuground")
+    else:
+        wu.note("No new follow-ups this pass" + ("" if met.get("met") else ": nobody has been met yet. Rerun 8.3, then this cell."))
 else:
     print("Publish first (8.2).")
 ```

@@ -30,7 +30,9 @@ agent.flush_observability()   # a notebook cell is short-lived; make sure the tu
 wu.show_reply(sentry_reply, AGENT_NAME)
 status = agent.observability_status()
 print({k: status.get(k) for k in ("provider", "ready", "missing")})
-if status.get("ready"):
+if status.get("ready") and wu.using_workshop_backup("SENTRY_DSN"):
+    wu.note("This turn went to the workshop's Sentry, for your host's big screen. 6.3 shows you what it received.")
+elif status.get("ready"):
     trace_id = agent.get_trace_context()["root_trace_id"]
     wu.link("Open this turn in Sentry", agent.observability_provider.trace_url(trace_id))
     wu.link("All of this agent's traces", agent.observability_url())

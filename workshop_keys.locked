@@ -5,23 +5,24 @@
     "n": 131072,
     "r": 8,
     "p": 1,
-    "salt": "Yk9NeDlX5UDPcAWXi8c9tA=="
+    "salt": "53dEwFOIwZ4hQbKEBuLC8Q=="
   },
   "cipher": "AES-256-GCM",
   "names": {
     "shared": [
+      "OPENAI_API_KEY",
       "LIVEKIT_URL",
       "LIVEKIT_API_KEY",
-      "LIVEKIT_API_SECRET",
-      "SENTRY_DSN",
-      "SENTRY_ORG"
+      "LIVEKIT_API_SECRET"
     ],
     "backup": [
-      "TAVILY_API_KEY"
+      "TAVILY_API_KEY",
+      "SENTRY_DSN",
+      "SENTRY_ORG"
     ]
   },
   "expires": "2026-12-31",
-  "created": "2026-12-05T05:37:24Z",
-  "nonce": "3ahY4G+95MH4nLOK",
-  "ciphertext": "M/fHlyUa6zV4QCbLuqZ/a5vqdxTRvMSP01anPV6QjEV3ECfljCl0csEh7K4XJ+hbHXENjZXCX6rvY0+WJVJgkRmvOv1etFFFJyG9838d+Nbm1OiZVqdCtxdu9g4pljrwTj/e/xYVHieGMWRsGCvheM9BAwWID/niA6i/CxRgGaye3g7R0Y8aYRMxSBcvnlu5EtK8glIkTslrHcwC8rEAsFNb/o4Y5PSAmd+e4/LmXCHgW/x0cZFl7dyqDccpVny46x1IjMYzSC/+kyXaAnQqSyY+KGG+0apsoIJQH4ofcrkq+sKt2keNZz8jsciUJ01jtgvy3K7OvWq/lwmqIv2MgJ5pGeGj/cTOToxDUaYw96T6hPl+BTgX5iGvXoCclAxN2TBw3dUsEvWW0hcqo/gr/Reh2lFRQZQg8rS8RvbTwp1bWV+txlmWYB/dw5mNvQbO77W09xkxJ93dN7IEthYj5gtUJFS5MyS8SywVhZ9PvGlTAYAd/2X/xQMsqw=="
+  "created": "2026-12-05T06:54:58Z",
+  "nonce": "uMw4L1WbE58vFz4l",
+  "ciphertext": "mO0Wy9+LVgobWLAQHLxwiOFnBA0b5SfYm1l+3qvR5ME6BkfXAH7TxgTn4FsbYqoWDzooRX3EARdOfUyxRIVBHT0TcFhGPmufxys/MVCa6iy2OTWJ2sleOvcaLcas71n+1AKKP1hdmHkOFXlt+xVt5zhYm3qpe2346ie/rhFCX1zX6MYwcjefMBXe0kBW6ZOzVCsYjfU/SoWycrF0/YjN2J0OVGEG0Zf1FRCwFk0K44DlJm5AXmKdQruvDJDjPizgA2xuYuBe4kyhYcvRIfB4ZK7IClbCt7KUi8RDXO01S8BBAocfd9uyha+UqDj8y+anWVYQxODfGo5eODXlAHYBG8nzpGV55HMLQS788J9z884wurqeJe79iDkVUD/0Pd3rq9qfTTpJs5lPE15c1BJOBK46ksGaZBL1wzCrzIt9PcGKw5pULzHm0eTxhVwBNivwZ9WKZwiUtCJrc7Gmr4wQbvakx33WfjtdnbzCt8qVVS+TVci19skYzPcieCYLFPt0/Ig3AOh+D6TGaWXQRUXr7rJ2RSdrpP+v3+qKwiSocLw3BdQdrxFb59hIMVCSl30oIHSdvBo4b8fEUhQUD6pIHY2rP/QYD9AosL/xmF+px9me+ILIVrRedp+B5q6aX7oquxh3E/92/NFLr+PicEkfGniapXkGYnwFX5zF9H0q6/nSFjLZtXqW7YpLfVsDLDPkEvaF3iTI6s4PQXX6H3U/3WfVZ/+KISy9FEwavj8zzB3pW72vEQ=="
 }

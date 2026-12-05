@@ -21,9 +21,10 @@ cat <<'EOF'
   • Open personal_networking_agent_student.ipynb and pick the "Python 3" kernel
     (/usr/local/bin/python). The answer key is personal_networking_agent_complete.ipynb.
   • Each TODO is explained, with its solution, in docs/todoN.md.
-  • Keys: bring OPENAI_API_KEY and TAVILY_API_KEY (app.tavily.com, coupon TECHLETES).
-    Part 1.3 unlocks the workshop's LiveKit and Sentry keys with the passphrase
-    your host announces.
+  • Keys: bring TAVILY_API_KEY (app.tavily.com, coupon TECHLETES).
+    Part 1.3 unlocks the workshop's OpenAI and LiveKit keys (and backup Tavily and Sentry keys)
+    with the passphrase your host announces. A free Sentry account of your own
+    lets you open your traces: Part 6.2 shows you how.
   • Your Simuground key (wk_…) came from the claim page; Part 8 asks for it.
   • The Simuground opens in a new tab (ports 8000 and 8001).
 EOF

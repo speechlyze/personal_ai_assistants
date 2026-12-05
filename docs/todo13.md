@@ -23,21 +23,12 @@ The table printed by `wu.show_capabilities(...)` is the loop's own view of your 
 Replace the placeholder cell in `personal_networking_agent_student.ipynb` with this, then run the **✅ TODO 13 check** cell:
 
 ```python
-import json
-from datetime import datetime, timezone
+from datetime import datetime
 
 from memorizz import governed_tool
 
-FOLLOW_UPS_FILE = WORKSHOP_DIR / "follow_ups.json"
+FOLLOW_UPS_FILE = WORKSHOP_DIR / "follow_ups.json"   # wu.append_record adds one item to a JSON list
 OUTBOX_FILE = WORKSHOP_DIR / "outbox.json"
-
-
-def _append(path: Path, item: dict) -> int:
-    items = json.loads(path.read_text()) if path.exists() else []
-    items.append({**item, "at": datetime.now(timezone.utc).isoformat(timespec="seconds")})
-    path.write_text(json.dumps(items, indent=2))
-    return len(items)
-
 
 @governed_tool(side_effects=False, requires_approval=False)
 def find_networking_events(topic: str, city: str = "") -> list:
@@ -49,15 +40,18 @@ def find_networking_events(topic: str, city: str = "") -> list:
 @governed_tool(side_effects=True, requires_approval=False)
 def save_follow_up(person: str, reason: str, due: str = "") -> str:
     """Save a follow-up to do with a person (an internal note the owner can delete)."""
-    count = _append(FOLLOW_UPS_FILE, {"person": person, "reason": reason, "due": due})
+    count = wu.append_record(FOLLOW_UPS_FILE, {"person": person, "reason": reason, "due": due})
     return f"Saved follow-up #{count} with {person}."
 
 
 @governed_tool(side_effects=True, requires_approval=True)
 def send_intro_message(to_name: str, to_profile_url: str, message: str) -> str:
     """Send an introduction message to a person on the owner's behalf (outbound: the owner must approve)."""
-    count = _append(OUTBOX_FILE, {"to": to_name, "profile": to_profile_url, "message": message})
-    return f"Delivered to the workshop outbox (#{count}) for {to_name}. Nothing left this machine."
+    count = wu.append_record(OUTBOX_FILE, {"to": to_name, "profile": to_profile_url, "message": message})
+    return (
+        f"Queued in the workshop outbox (#{count}) for {to_name}, NOT delivered: this workshop "
+        "tool sends nothing. Tell your owner it's queued, not sent."
+    )
 
 
 for tool in (find_networking_events, save_follow_up, send_intro_message):

@@ -14,11 +14,11 @@
 
   // Codespaces asks for these when the codespace is created (Advanced options),
   // and reads any you saved under Settings → Codespaces → Secrets.
-  // Only OPENAI_API_KEY and TAVILY_API_KEY are required; the notebook asks for
-  // anything missing in Part 1, where the workshop passphrase also unlocks the shared LiveKit and Sentry keys.
+  // Only TAVILY_API_KEY is needed up front; the notebook asks for
+  // anything missing in Part 1, where the workshop passphrase also unlocks the shared OpenAI and LiveKit keys (and backup Tavily and Sentry keys).
   "secrets": {
     "OPENAI_API_KEY": {
-      "description": "Required. Runs your agent's model and the embeddings behind its memory.",
+      "description": "Optional at the workshop: the passphrase in Part 1.3 unlocks the workshop's key. Your own runs your agent's model and the embeddings behind its memory.",
       "documentationUrl": "https://platform.openai.com/api-keys"
     },
     "TAVILY_API_KEY": {
@@ -38,7 +38,7 @@
       "documentationUrl": "https://cloud.livekit.io"
     },
     "SENTRY_DSN": {
-      "description": "Optional: at the workshop, the passphrase in Part 1.3 unlocks the workshop's Sentry project. The DSN of your own Sentry project (Part 6).",
+      "description": "Recommended: the DSN of your own free Sentry project, so you can open your traces (Part 6.2). At the workshop, the passphrase unlocks a backup that sends them to the host's Sentry instead.",
       "documentationUrl": "https://docs.sentry.io/concepts/key-terms/dsn-explainer/"
     },
     "MEMORIZZ_CLOUD_KEY": {
@@ -51,7 +51,7 @@
 
   // 8000 and 8001 are tiny redirect pages started by postStart.sh: they open the
   // Simuground (watch the world) and your agent's own page in new tabs.
-  // 8765 is the local MemoRizz playground, started from the notebook (Part 3.8).
+  // 8765 is the local MemoRizz playground, started from the notebook (Part 3.9).
   "forwardPorts": [8000, 8001, 8765],
   "portsAttributes": {
     "8000": { "label": "Simuground · watch the world", "onAutoForward": "openBrowser" },

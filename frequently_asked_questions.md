@@ -4,7 +4,7 @@
 
 1. The terminal shows **`✓ Setup complete.`** — the codespace finished installing MemoRizz.
 2. The notebook's kernel (top right) is **Python 3.12** at `/usr/local/bin/python`, not *Select Kernel*.
-3. `OPENAI_API_KEY` and `TAVILY_API_KEY` are set as Codespaces secrets — or you're ready to paste them when the notebook asks.
+3. You have the workshop passphrase (it unlocks OpenAI and LiveKit in Part 1.3) and your own `TAVILY_API_KEY`, as a Codespaces secret or ready to paste.
 
 ---
 
@@ -34,7 +34,7 @@ Your name is common, or a profile URL points at someone else. Give exact profile
 
 ### 6. How do I hear the voice in a Codespace?
 
-The audio players in the notebook play in your browser — no setup. For a **live call**, the LiveKit Meet link in Part 5.2 opens in a new tab and asks for your microphone (it's an https page, so the browser allows it). The MemoRizz playground's waveform button (Part 3.8) works the same way.
+The audio players in the notebook play in your browser — no setup. For a **live call**, the LiveKit Meet link in Part 5.2 opens in a new tab and asks for your microphone (it's an https page, so the browser allows it). The MemoRizz playground's waveform button (Part 3.9) works the same way.
 
 ### 7. I don't have a LiveKit account
 
@@ -42,7 +42,9 @@ Skip the three `LIVEKIT_*` questions in Part 1.6: Part 5 switches to MemoRizz's 
 
 ### 8. I don't have a Sentry account
 
-Skip the DSN. The agent still traces every turn into MemoRizz (Part 6.1 shows one), and `agent.observability_status()` names what's missing. For Sentry without an account, install the Sentry CLI and run the notebook server under its local dev server:
+Make one: Part 6.2 walks you through it in about three minutes, on the free plan, and it's the only way to open your own traces in Sentry. Or press Enter there to use the workshop's backup: your traces go to the host's Sentry (you can't open them, but 6.3 draws exactly what Sentry received). Without a passphrase, Enter skips Sentry.
+
+Skipping it entirely is fine too. The agent still traces every turn into MemoRizz (Part 6.1 shows one), and `agent.observability_status()` names what's missing. For Sentry without an account, install the Sentry CLI and run the notebook server under its local dev server:
 
 ```bash
 curl -fsSL https://cli.sentry.dev/install | bash

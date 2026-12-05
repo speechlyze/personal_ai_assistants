@@ -25,7 +25,7 @@ if pending:
         agent.approve(proposal_id, approver_id=OWNER_NAME, reason="Reviewed in the notebook")
         outcome = agent.resume_approval(proposal_id, continue_model=False)
         print("Executed:", outcome.ok, "| consumed:", outcome.consumed)
-        print(json.loads(OUTBOX_FILE.read_text())[-1])
+        print(wu.last_record(OUTBOX_FILE))
     else:
         agent.reject(proposal_id, approver_id=OWNER_NAME, reason="Not this one")
         outcome = agent.resume_rejection(proposal_id)
@@ -46,7 +46,7 @@ if pending:
         assert OUTBOX_FILE.exists(), "The approved message should be in outbox.json"
     wu.ok(f"Decision recorded ({decided[0].get('status')}). Nothing outbound happened without you.")
 else:
-    print("⚠️  No proposal was created; rerun 6.5.")
+    print("⚠️  No proposal was created; rerun 7.5.")
 ```
 
 _Generated from `personal_networking_agent_complete.ipynb` by `scripts/build_student_notebook.py` — the exact reference implementation._

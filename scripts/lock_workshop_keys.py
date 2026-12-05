@@ -12,7 +12,7 @@ the passphrase in Part 1.3 of the notebook. Nothing here prints a key.
 What it protects against, and what it doesn't: the file is safe to commit to a
 public repo as long as the passphrase is long and only said in the room. Anyone
 who has the passphrase can read every key in it. So after the workshop, rotate
-every key in the file (new Tavily key, new LiveKit key, new Sentry DSN) and
+every key in the file (new OpenAI key, Tavily key, LiveKit key and Sentry DSN) and
 delete the file.
 """
 
@@ -30,9 +30,10 @@ from datetime import date, datetime, timezone
 from pathlib import Path
 
 # Shared with the room for the session: set for every attendee who unlocks.
-SHARED = ["LIVEKIT_URL", "LIVEKIT_API_KEY", "LIVEKIT_API_SECRET", "SENTRY_DSN", "SENTRY_ORG"]
-# A backup only: used when an attendee has no key of their own (Part 1.5).
-BACKUP = ["TAVILY_API_KEY"]
+SHARED = ["OPENAI_API_KEY", "LIVEKIT_URL", "LIVEKIT_API_KEY", "LIVEKIT_API_SECRET"]
+# Backups only: used when an attendee presses Enter instead of using their own
+# (Tavily in Part 1.5, Sentry in Part 6.2, where the org slug goes with the DSN).
+BACKUP = ["TAVILY_API_KEY", "SENTRY_DSN", "SENTRY_ORG"]
 
 FORMAT = "memorizz-workshop-keys/1"
 SCRYPT = {"n": 2**17, "r": 8, "p": 1}  # ~128 MB and ~0.5 s per guess: slow to brute-force

@@ -7,7 +7,7 @@ Create `agent = MemAgent(...)` with four keyword arguments:
 - `name=AGENT_NAME` — the name it's saved and addressed by.
 - `model=OpenAI(model=LLM_MODEL)` — the reasoning engine.
 - `persona=persona` — identity, from TODO 1.
-- `instruction=NETWORKING_INSTRUCTION` — standing policy, from 1.1.
+- `instruction=NETWORKING_INSTRUCTION` — standing policy, from 2.1.
 
 > 💡 You didn't pass a memory provider, and that's deliberate. MemoRizz gives every agent a zero-config filesystem store under `MEMORIZZ_HOME`; Part 3 replaces it with one you choose and can inspect.
 

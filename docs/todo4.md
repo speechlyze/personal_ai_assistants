@@ -9,6 +9,8 @@ Layers attach to a live agent with `with_*` methods, but memory is the foundatio
 2. `agent.with_entity_memory(True)` — facts about named people and organisations, with lookup tools.
 3. `agent.save()` — persist the agent's configuration so `MemAgent.load(...)` can bring it back.
 
+The stub already passes `skill_retrieval=True` and `tool_result_policy=...` (two more memory types, shown in 3.8) and `automations_enabled=False` (no scheduling tools).
+
 `agent.describe_memory()` reports the active memory types and the memory tools the model can call — check that `remember`, `update_persona` and the `entity_memory_*` tools are there.
 
 ## ✅ Solution
@@ -23,6 +25,9 @@ agent = MemAgent(
     instruction=NETWORKING_INSTRUCTION,
     memory_provider=memory,
     memory_routing="auto",
+    skill_retrieval=True,                                  # procedures you state become skills
+    tool_result_policy={"persist_all_results": True},      # keep every tool's full output
+    automations_enabled=False,                             # no scheduled jobs in this workshop
 )
 agent.with_entity_memory(True)
 agent.save()
@@ -39,6 +44,7 @@ assert agent.memory_provider is memory, "Pass memory_provider=memory"
 assert "remember" in described["memory_tools"], "Pass memory_routing=\"auto\" to get the remember tool"
 assert described["entity_memory"], "Call agent.with_entity_memory(True)"
 assert any(STORE_DIR.joinpath("agents").glob("*.json")), "Call agent.save() so the agent is stored"
+assert agent.skillbox is not None and agent.tool_result_policy.persist_all_results, "Keep skill_retrieval=True and tool_result_policy from the stub"
 wu.ok("Agent rebuilt on durable memory.")
 ```
 

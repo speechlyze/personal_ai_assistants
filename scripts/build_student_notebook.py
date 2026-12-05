@@ -35,7 +35,7 @@ STUDENT_INTRO = """\
 > ## 🎓 Student edition
 > This notebook has **{count} TODOs**. Each one is a cell with blanks (`...`) to fill in, a set of hints that \
 unfold one at a time, and a **✅ check** cell right after it that must pass before you continue. \
-Every Part ends with a **🏁 checkpoint**.
+Fill in the cell, run it, then run the check. Every Part ends with a **🏁 checkpoint**.
 >
 > Stuck? Each TODO links to `docs/todoN.md` — the full explanation and solution. \
 The finished answer key is `personal_networking_agent_complete.ipynb`.
@@ -48,9 +48,7 @@ POINTER = """\
 
 {hints}
 
-📖 Full walkthrough and solution: **[docs/todo{num}.md](docs/todo{num}.md)**
-
-When you've filled in the cell below, run it, then run the **✅ TODO {num} check** right after it.
+<sub>Stuck? [docs/todo{num}.md](docs/todo{num}.md) has the walkthrough and the solution.</sub>
 """
 
 DOC = """\
@@ -127,7 +125,9 @@ def build() -> int:
             if not check_cell or "todo-check" not in check_cell.get("metadata", {}).get("tags", []):
                 raise SystemExit(f"TODO {num} has no check cell right after it")
 
-            out_cells.append(_markdown(POINTER.format(num=num, title=spec["title"], teach=_student_teach(spec["teach"]), hints=_hints(spec["hints"]))))
+            summary = spec.get("spec") or _student_teach(spec["teach"])
+            out_cells.append(_markdown(POINTER.format(num=num, title=spec["title"], teach=summary, hints=_hints(spec["hints"]))))
+            skip = f", skip={spec['skip_when']}" if spec.get("skip_when") else ""
             stub_cell = {
                 "cell_type": "code",
                 "execution_count": None,
@@ -135,7 +135,7 @@ def build() -> int:
                 "outputs": [],
                 "source": (
                     f"# 🧩 TODO {num} — {spec['title']}  (see docs/todo{num}.md)\n"
-                    f"wu.todo({num})  # stops this cell with a pointer while any ... below is left\n\n"
+                    f"wu.todo({num}{skip})  # stops this cell with a pointer while any ... below is left\n\n"
                     + spec["stub"]
                 ),
             }
