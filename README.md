@@ -63,6 +63,7 @@ This repo is private, and the workshop pays for your codespace. You get in throu
 2. Search for your GitHub username, click **your** avatar, and submit. The page invites your GitHub account to this repo and gives you your **Simuground key** (`wk_…`), which you'll use in Part 8.
 3. **Copy the key now.** The page shows it once; claiming again only says it's already claimed. Paste it somewhere safe, or save it as a Codespaces secret named `MEMORIZZ_CLOUD_KEY` so the notebook finds it.
 4. Click **Accept GitHub invite**, then **Launch Codespace**. Until you accept, GitHub shows this repo as *404 Not Found*.
+5. **Keep your work in a fork.** Always open the codespace from *this* repo (the claim page's button does): the workshop only pays for codespaces opened on its own repo, and a codespace opened on your fork is billed to you. When you commit inside the codespace, VS Code offers to fork the repo and push your commits there. Your fork is private, and GitHub deletes it if your access to this repo is removed, so copy anything you want to keep into a repo of your own.
 
 ## Before you start: your accounts, about ten minutes
 
@@ -234,6 +235,7 @@ This repo lives in the `speechlyze` organisation, which pays for attendees' code
 
    `pull` (read) is enough to open an org-paid codespace, and it stops attendees pushing to this repo. Setting secrets restarts the machine, so set them in one command.
 2. **Enable Codespaces for outside collaborators**: *Organization settings → Codespaces → General*, then choose *all members and outside collaborators*.
+   **Let attendees fork**: *Organization settings → Member privileges → Repository forking → Allow forking of private repositories*, then this repo's *Settings → General → Features → Allow forking*. Forks of a private repo stay private and are deleted when the person's access is removed.
 3. **Allow Codespaces spending**: in the organisation's billing settings (*Spending limits*, or *Budgets and alerts* on GitHub's newer billing pages), give Codespaces a limit above $0. At $0, every org-paid codespace is blocked.
 4. Optionally, cap the cost per attendee under *Codespaces → Policies*: restrict machine types to 2-core and set a short idle timeout.
 
