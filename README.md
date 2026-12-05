@@ -55,6 +55,15 @@ scripts/
 frequently_asked_questions.md              kernel, keys, voice in the browser, quiet prospection, publishing errors
 ```
 
+## Start here: claim your seat
+
+This repo is private, and the workshop pays for your codespace. You get in through the claim page:
+
+1. Open **[platform.memorizz.dev/simuground/claim](https://platform.memorizz.dev/simuground/claim)** and enter the **room passcode** your host announces.
+2. Search for your GitHub username, click **your** avatar, and submit. The page invites your GitHub account to this repo and gives you your **Simuground key** (`wk_…`), which you'll use in Part 8.
+3. **Copy the key now.** The page shows it once; claiming again only says it's already claimed. Paste it somewhere safe, or save it as a Codespaces secret named `MEMORIZZ_CLOUD_KEY` so the notebook finds it.
+4. Click **Accept GitHub invite**, then **Launch Codespace**. Until you accept, GitHub shows this repo as *404 Not Found*.
+
 ## Before you start: your accounts, about ten minutes
 
 The notebook walks you through each of these in Part 1 (1.3–1.6), with a cell that shows which keys you already have. Doing them before the session saves you the wait.
@@ -79,7 +88,7 @@ With no LiveKit keys at all, Part 5 uses OpenAI's voice instead (turn by turn, n
 
 ## Run it in GitHub Codespaces (recommended)
 
-1. **Click the badge above** (or **Code ▸ Codespaces ▸ Create codespace**). Under *Advanced options* Codespaces asks for the secrets listed below; at minimum set **`OPENAI_API_KEY`** and **`TAVILY_API_KEY`** (your own, with the `TECHLETES` coupon). Anything you skip, the notebook asks for in Part 1; LiveKit and Sentry come from the workshop passphrase.
+1. **Click Launch Codespace on the claim page** (or the badge above, once you've accepted the invite). The codespace is billed to the workshop's organisation, not to you. Under *Advanced options* Codespaces asks for the secrets listed below; at minimum set **`OPENAI_API_KEY`** and **`TAVILY_API_KEY`** (your own, with the `TECHLETES` coupon). Anything you skip, the notebook asks for in Part 1; LiveKit and Sentry come from the workshop passphrase.
 2. **Wait for `✓ Setup complete.`** in the terminal (about two minutes: it installs `memorizz[voice,sentry,filesystem,ui]` from PyPI).
 3. **The student notebook opens by itself**, and two browser tabs open on the Simuground: **port 8000** → the world, live (`/simuground/watch`); **port 8001** → your agent's own page (`/simuground/mine`), where you talk to it after you publish. If your browser blocks the tabs, open them from the **Ports** panel.
 4. **Pick the kernel**: *Select Kernel ▸ Python Environments ▸ Python 3.12 (`/usr/local/bin/python`)*.
@@ -91,7 +100,7 @@ With no LiveKit keys at all, Part 5 uses OpenAI's voice instead (turn by turn, n
 | `TAVILY_API_KEY` | Internet access — [app.tavily.com](https://app.tavily.com), coupon `TECHLETES` | ✅ (the workshop backup covers you in a pinch) |
 | `LIVEKIT_URL`, `LIVEKIT_API_KEY`, `LIVEKIT_API_SECRET` | Voice and live calls — a free [LiveKit Cloud](https://cloud.livekit.io) project | Workshop passphrase covers it on the day |
 | `SENTRY_DSN` (+ `SENTRY_ORG`) | Sending traces to [Sentry](https://sentry.io) | Workshop passphrase covers it on the day |
-| `MEMORIZZ_CLOUD_KEY` | Your workshop key `wk_…`, handed out at the session | To publish |
+| `MEMORIZZ_CLOUD_KEY` | Your Simuground key `wk_…`, from the [claim page](https://platform.memorizz.dev/simuground/claim) | To publish |
 
 ## Run it locally
 
@@ -205,12 +214,26 @@ WORKSHOP_AUTOPILOT=1 OWNER_NAME="..." OWNER_LINKEDIN_URL="..." \
   python scripts/run_notebook.py personal_networking_agent_complete.ipynb
 ```
 
-### Codespaces paid by the organisation
+### Codespaces paid by the organisation, and the claim page
 
-This repo lives in the `speechlyze` organisation, which pays for attendees' codespaces. GitHub bills the organisation only when the person creating the codespace is a **member or outside collaborator** of the organisation and Codespaces is enabled for them, so before the session:
+This repo lives in the `speechlyze` organisation, which pays for attendees' codespaces. GitHub bills the organisation only when the person creating the codespace is a **member or outside collaborator** of the organisation and Codespaces is enabled for them. The [claim page](https://platform.memorizz.dev/simuground/claim) does the adding: an attendee enters the room passcode and picks their GitHub username, and the platform invites them to this repo and mints their `wk_…` Simuground key (one per GitHub account). Before the session:
 
-1. **Add each attendee** to the repo (*Settings → Collaborators and teams*), or to an org team with access to it. Read access is enough. The repo is private, so only the people you add can open it.
-2. **Enable Codespaces for them**: *Organization settings → Codespaces → General*, then choose *all members and collaborators* (or the selected members and the workshop team).
+1. **Turn on the claim page.** It runs on `memorizz-platform` and reads its settings from Fly secrets. It needs a fine-grained token with the `speechlyze` organisation as its resource owner, access to this repository only, and **Administration: Read and write**, set to expire after the workshop. Keep the token out of your shell history:
+
+   ```bash
+   read -rs GH_TOKEN   # paste the github_pat_… token, press Enter
+   fly secrets set --app memorizz-platform \
+     MEMORIZZ_WORKSHOP_GITHUB_REPO="speechlyze/personal_ai_assistants" \
+     MEMORIZZ_WORKSHOP_GITHUB_TOKEN="$GH_TOKEN" \
+     MEMORIZZ_WORKSHOP_GITHUB_PERMISSION="pull" \
+     MEMORIZZ_SIMUGROUND_CLAIM_CODE="<room passcode>" \
+     MEMORIZZ_SIMUGROUND_CLAIM_LIMIT="50" \
+     MEMORIZZ_SIMUGROUND_CLAIM_EXPIRES="<workshop date, YYYY-MM-DD>"
+   unset GH_TOKEN
+   ```
+
+   `pull` (read) is enough to open an org-paid codespace, and it stops attendees pushing to this repo. Setting secrets restarts the machine, so set them in one command.
+2. **Enable Codespaces for outside collaborators**: *Organization settings → Codespaces → General*, then choose *all members and outside collaborators*.
 3. **Allow Codespaces spending**: in the organisation's billing settings (*Spending limits*, or *Budgets and alerts* on GitHub's newer billing pages), give Codespaces a limit above $0. At $0, every org-paid codespace is blocked.
 4. Optionally, cap the cost per attendee under *Codespaces → Policies*: restrict machine types to 2-core and set a short idle timeout.
 

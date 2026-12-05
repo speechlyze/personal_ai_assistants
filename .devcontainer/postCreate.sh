@@ -24,5 +24,6 @@ cat <<'EOF'
   • Keys: bring OPENAI_API_KEY and TAVILY_API_KEY (app.tavily.com, coupon TECHLETES).
     Part 1.3 unlocks the workshop's LiveKit and Sentry keys with the passphrase
     your host announces.
+  • Your Simuground key (wk_…) came from the claim page; Part 8 asks for it.
   • The Simuground opens in a new tab (ports 8000 and 8001).
 EOF

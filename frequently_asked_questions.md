@@ -8,6 +8,10 @@
 
 ---
 
+### 0. GitHub says this repo doesn't exist (404)
+
+The repo is private. Claim your seat on the [claim page](https://platform.memorizz.dev/simuground/claim) first, then accept the invite (the page links to it, and GitHub emails it too). The 404 goes away once you've accepted.
+
 ### 1. Which kernel do I pick?
 
 *Select Kernel ▸ Python Environments ▸ Python 3.12 (`/usr/local/bin/python`)* — the one marked ★ Recommended. That's where `postCreate.sh` installed `memorizz`. If the list is empty, the build hasn't finished: wait for `✓ Setup complete.` and open the picker again.
@@ -90,3 +94,7 @@ This notebook uses about 30–45 credits a run. Redeem the coupon **`TECHLETES`*
 ### 17. The workshop passphrase doesn't work
 
 Check it with your host — it's case-sensitive and spaces count. Rerun the cell in 1.3 to try again (three tries per run). After the workshop the keys are switched off, so the cell says so and you use your own: the guides in 1.4–1.6 take about ten minutes.
+
+### 18. I lost my `wk_…` key, or the claim page says it's already claimed
+
+The claim page gives each GitHub account one key and shows it once. If you saved it as a Codespaces secret or in `.env`, it's still there. Otherwise ask your host: they can revoke the old key and give you a new one.

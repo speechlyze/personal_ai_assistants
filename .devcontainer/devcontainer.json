@@ -37,7 +37,7 @@
       "documentationUrl": "https://docs.sentry.io/concepts/key-terms/dsn-explainer/"
     },
     "MEMORIZZ_CLOUD_KEY": {
-      "description": "Your workshop key (wk_…), handed out at the session, to publish to the Simuground (Part 8)."
+      "description": "Your Simuground key (wk_…) from the claim page, platform.memorizz.dev/simuground/claim, to publish your agent (Part 8)."
     }
   },
 
