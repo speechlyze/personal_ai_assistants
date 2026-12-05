@@ -46,7 +46,7 @@ flowchart LR
 1. **Claim your seat.** Open **[platform.memorizz.dev/simuground/claim](https://platform.memorizz.dev/simuground/claim)**, enter the room passcode, and pick your GitHub username.
 2. **Copy your Simuground key (`wk_…`).** The page shows it only once. You need it in Part 8.
 3. **Accept the GitHub invite, then click Launch Codespace.** Until you accept, this repo shows as *404 Not Found*. The workshop pays for the codespace.
-4. **Wait for `✓ Setup complete.`** in the terminal (about two minutes). The student notebook opens by itself.
+4. **Wait for `✓ Setup complete.`** in the terminal (about two minutes), then open **`personal_networking_agent_student.ipynb`** from the Explorer on the left. If it ever shows as raw JSON, right-click its tab ▸ *Reopen Editor With…* ▸ *Jupyter Notebook*.
 5. **Pick the kernel:** *Select Kernel ▸ Python Environments ▸ Python 3.12 (`/usr/local/bin/python`)*.
 6. **Run the notebook from the top.** In Part 1.3, type the **passphrase** your host announces: it unlocks the shared keys.
 

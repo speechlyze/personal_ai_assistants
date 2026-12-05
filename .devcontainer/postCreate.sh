@@ -18,7 +18,7 @@ PY
 cat <<'EOF'
 
 ✓ Setup complete.
-  • Open personal_networking_agent_student.ipynb and pick the "Python 3" kernel
+  • Open personal_networking_agent_student.ipynb from the Explorer and pick the "Python 3" kernel
     (/usr/local/bin/python). The answer key is personal_networking_agent_complete.ipynb.
   • Each TODO is explained, with its solution, in docs/todoN.md.
   • Keys: bring TAVILY_API_KEY (app.tavily.com, coupon TECHLETES).

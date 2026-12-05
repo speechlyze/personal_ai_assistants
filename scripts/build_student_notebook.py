@@ -21,6 +21,7 @@ notebook. Re-run any time:
 from __future__ import annotations
 
 import copy
+import hashlib
 import json
 import re
 import sys
@@ -101,6 +102,27 @@ def _hints(hints: list) -> str:
     return "\n\n".join(out)
 
 
+def _normalise(cells: list) -> None:
+    """Write cells the way Jupyter and VS Code save them: every cell has an id
+    and its source is a list of lines. Otherwise an editor rewrites the file
+    the moment it opens it. New ids come from the cell's position and source,
+    so a rebuild of an unchanged notebook gives the same ids."""
+    taken = {c["id"] for c in cells if c.get("id")}
+    for position, cell in enumerate(cells):
+        source = cell.get("source", "")
+        if isinstance(source, str):
+            cell["source"] = source.splitlines(keepends=True)
+        if cell.get("id"):
+            continue
+        seed = f"{position}:{_source(cell)}"
+        new_id = hashlib.sha1(seed.encode()).hexdigest()[:8]
+        while new_id in taken:
+            seed += "+"
+            new_id = hashlib.sha1(seed.encode()).hexdigest()[:8]
+        cell["id"] = new_id
+        taken.add(new_id)
+
+
 def build() -> int:
     nb = json.loads(COMPLETE.read_text())
     cells = nb["cells"]
@@ -164,6 +186,7 @@ def build() -> int:
     if sorted(seen) != expected:
         raise SystemExit(f"TODO numbers should be 1..{len(todos)}, found {sorted(seen)}")
 
+    _normalise(out_cells)
     student = copy.deepcopy(nb)
     student["cells"] = out_cells
     STUDENT.write_text(json.dumps(student, indent=1, ensure_ascii=False) + "\n")

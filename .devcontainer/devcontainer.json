@@ -60,11 +60,11 @@
   },
 
   "customizations": {
+    // Only the README: Codespaces opens these in the text editor, so a
+    // notebook listed here shows as raw JSON. Notebooks opened from the
+    // Explorer get the notebook editor.
     "codespaces": {
-      "openFiles": [
-        "personal_networking_agent_student.ipynb",
-        "README.md"
-      ]
+      "openFiles": ["README.md"]
     },
     "vscode": {
       "extensions": [
