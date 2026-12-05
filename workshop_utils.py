@@ -755,14 +755,34 @@ def play_audio(audio: Any, autoplay: bool = False) -> None:
 # --------------------------------------------------------------------------
 # Browser pages: the local MemoRizz playground and the Simuground
 # --------------------------------------------------------------------------
+_CODESPACE_ENV_FILE = Path("/workspaces/.codespaces/shared/.env")
+
+
+def _codespace_value(name: str) -> str:
+    """A Codespaces variable. Not every process inherits them (an SSH session
+    doesn't), so fall back to the file Codespaces keeps them in, reading only
+    the one name asked for."""
+    value = os.getenv(name, "").strip()
+    if value:
+        return value
+    try:
+        for line in _CODESPACE_ENV_FILE.read_text().splitlines():
+            key, _, raw = line.partition("=")
+            if key.strip() == name:
+                return raw.strip().strip('"')
+    except OSError:
+        pass
+    return ""
+
+
 def in_codespace() -> bool:
-    return bool(os.getenv("CODESPACE_NAME"))
+    return bool(_codespace_value("CODESPACE_NAME")) or os.getenv("CODESPACES") == "true"
 
 
 def public_url(port: int, path: str = "/") -> str:
     """The address of a local port as your browser reaches it."""
-    name = os.getenv("CODESPACE_NAME")
-    domain = os.getenv("GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN", "app.github.dev")
+    name = _codespace_value("CODESPACE_NAME")
+    domain = _codespace_value("GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN") or "app.github.dev"
     if name:
         return f"https://{name}-{port}.{domain}{path}"
     return f"http://127.0.0.1:{port}{path}"
