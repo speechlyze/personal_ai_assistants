@@ -1,0 +1,15 @@
+# MemoRizz from PyPI, with the extras each layer needs:
+#   voice      → LiveKit (Part 5)
+#   sentry     → Sentry export (Part 6)
+#   filesystem → FAISS vector search for the filesystem memory store (Part 3)
+#   ui         → the local MemoRizz playground (Part 3.8)
+memorizz[voice,sentry,filesystem,ui]>=0.17.31
+
+# Notebooks
+jupyterlab>=4.1      # 4.1+ renders the mermaid diagrams natively
+ipykernel>=6.0
+nbclient>=0.10       # scripts/run_notebook.py (unattended dry runs)
+nbformat>=5.9
+
+# Opens workshop_keys.locked, the keys your host shares with the room (Part 1.3)
+cryptography>=42

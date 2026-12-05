@@ -1,0 +1,27 @@
+{
+  "format": "memorizz-workshop-keys/1",
+  "kdf": {
+    "name": "scrypt",
+    "n": 131072,
+    "r": 8,
+    "p": 1,
+    "salt": "Yk9NeDlX5UDPcAWXi8c9tA=="
+  },
+  "cipher": "AES-256-GCM",
+  "names": {
+    "shared": [
+      "LIVEKIT_URL",
+      "LIVEKIT_API_KEY",
+      "LIVEKIT_API_SECRET",
+      "SENTRY_DSN",
+      "SENTRY_ORG"
+    ],
+    "backup": [
+      "TAVILY_API_KEY"
+    ]
+  },
+  "expires": "2026-12-31",
+  "created": "2026-12-05T05:37:24Z",
+  "nonce": "3ahY4G+95MH4nLOK",
+  "ciphertext": "M/fHlyUa6zV4QCbLuqZ/a5vqdxTRvMSP01anPV6QjEV3ECfljCl0csEh7K4XJ+hbHXENjZXCX6rvY0+WJVJgkRmvOv1etFFFJyG9838d+Nbm1OiZVqdCtxdu9g4pljrwTj/e/xYVHieGMWRsGCvheM9BAwWID/niA6i/CxRgGaye3g7R0Y8aYRMxSBcvnlu5EtK8glIkTslrHcwC8rEAsFNb/o4Y5PSAmd+e4/LmXCHgW/x0cZFl7dyqDccpVny46x1IjMYzSC/+kyXaAnQqSyY+KGG+0apsoIJQH4ofcrkq+sKt2keNZz8jsciUJ01jtgvy3K7OvWq/lwmqIv2MgJ5pGeGj/cTOToxDUaYw96T6hPl+BTgX5iGvXoCclAxN2TBw3dUsEvWW0hcqo/gr/Reh2lFRQZQg8rS8RvbTwp1bWV+txlmWYB/dw5mNvQbO77W09xkxJ93dN7IEthYj5gtUJFS5MyS8SywVhZ9PvGlTAYAd/2X/xQMsqw=="
+}
