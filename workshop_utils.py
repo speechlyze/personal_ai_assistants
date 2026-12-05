@@ -1347,3 +1347,87 @@ def last_record(path: Path) -> Optional[Dict[str, Any]]:
     path = Path(path)
     items = json.loads(path.read_text()) if path.exists() else []
     return items[-1] if items else None
+
+
+# --------------------------------------------------------------------------
+# Memory as pandas DataFrames
+# --------------------------------------------------------------------------
+def _pd() -> Any:
+    """pandas, installed on first use if this environment doesn't have it."""
+    try:
+        import pandas as pd
+    except ImportError:
+        print("Installing pandas…")
+        subprocess.check_call([sys.executable, "-m", "pip", "install", "-q", "pandas>=2.0"])
+        import pandas as pd
+    pd.set_option("display.max_colwidth", 140)
+    return pd
+
+
+def _short(value: Any, limit: int = 140) -> Any:
+    if isinstance(value, str):
+        value = " ".join(value.split())
+        return value if len(value) <= limit else value[: limit - 1] + "…"
+    return value
+
+
+def _when(row: Dict[str, Any]) -> str:
+    return str(row.get("updated_at") or row.get("timestamp") or row.get("created_at") or "")[:19].replace("T", " ")
+
+
+def memory_frame(agent: Any) -> Any:
+    """One row per kind of memory: its group, how many records, what it holds, the newest one, and where it fills in."""
+    pd = _pd()
+    rows = []
+    for group, _subtitle, _colour, kinds in MEMORY_KINDS:
+        for kind, label, holds, where in kinds:
+            records = _memory_rows(agent, kind)
+            sample = " · ".join(s for s in _memory_samples(kind, records) if s)
+            rows.append({"kind": kind, "group": group, "label": label, "records": len(records),
+                         "holds": holds, "newest": _short(sample, 110), "fills_in": where})
+    return pd.DataFrame(rows).set_index("kind")
+
+
+def memory_records(agent: Any, kind: str, limit: int = 12) -> Any:
+    """The records of one kind of memory, newest first, as a DataFrame with the columns worth reading."""
+    pd = _pd()
+    rows = _latest(_memory_rows(agent, kind))
+    out: List[Dict[str, Any]] = []
+    for row in rows:
+        if kind == "entity_memory":
+            for attr in row.get("attributes") or []:
+                out.append({"entity": row.get("name"), "type": row.get("entity_type"), "attribute": attr.get("name"),
+                            "value": attr.get("value"), "confidence": attr.get("confidence")})
+            continue
+        if kind == "personas":
+            item = {k: row.get(k) for k in ("name", "role", "goals", "background", "version")}
+        elif kind == "agents":
+            item = {"name": row.get("name"), "model": (row.get("llm_config") or {}).get("model"),
+                    "tools": len(row.get("tools") or []), "instruction": row.get("instruction")}
+        elif kind in ("conversation_memory", "summaries", "short_term_memory"):
+            item = {"when": _when(row), "memory_id": row.get("memory_id"), "role": row.get("role"),
+                    "content": row.get("content") or row.get("summary") or row.get("text")}
+            if kind != "conversation_memory":
+                item.pop("role")
+        elif kind == "knowledge_base":
+            item = {"when": _when(row), "namespace": row.get("namespace"), "content": row.get("content") or row.get("text")}
+        elif kind == "skillbox":
+            item = {k: row.get(k) for k in ("name", "status", "version", "description", "content")}
+        elif kind == "toolbox":
+            item = {"name": row.get("name"), "description": row.get("description") or row.get("docstring")}
+        elif kind == "workflow_memory":
+            item = {"when": _when(row), "name": row.get("name"), "description": row.get("description")}
+        elif kind == "semantic_cache":
+            item = {"when": _when(row), "query": row.get("query") or row.get("query_text"), "response": row.get("response")}
+        elif kind == "tool_log":
+            item = {"when": _when(row), "tool": row.get("tool_name"), "outcome": row.get("outcome") or ("ok" if row.get("success") else "failed"),
+                    "result": row.get("result")}
+        elif kind == "shared_memory":
+            item = {"when": _when(row), "record": row.get("record_type"), "name": row.get("name") or row.get("root_trace_id")}
+        elif kind == "prospects":
+            item = {k: row.get(k) for k in ("title", "status", "risk_tier", "score", "confidence")}
+        else:
+            item = {k: v for k, v in row.items() if isinstance(v, (str, int, float, bool)) and "embedding" not in k}
+        out.append({k: _short(v) for k, v in item.items()})
+    frame = pd.DataFrame(out)
+    return frame.head(limit) if limit else frame
