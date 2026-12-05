@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
-# Runs every time the codespace starts: serves the two Simuground launch pages.
+# Runs each time VS Code connects: serves the two Simuground launch pages.
+# Started now (not at codespace start) so VS Code sees ports 8000 and 8001 open
+# and opens them in the browser. If they're already up, it leaves them alone.
 HERE="$(cd "$(dirname "$0")" && pwd)"
 LOG=/tmp/simuground-launchpad.log
 

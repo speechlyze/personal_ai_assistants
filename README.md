@@ -47,7 +47,7 @@ flowchart LR
 2. **Copy your Simuground key (`wk_…`).** The page shows it only once. You need it in Part 8.
 3. **Accept the GitHub invite, then click Launch Codespace.** Until you accept, this repo shows as *404 Not Found*. The workshop pays for the codespace.
 4. **Wait for `✓ Setup complete.`** in the terminal (about two minutes), then open **`personal_networking_agent_student.ipynb`** from the Explorer on the left. If it ever shows as raw JSON, right-click its tab ▸ *Reopen Editor With…* ▸ *Jupyter Notebook*.
-5. **Pick the kernel:** *Select Kernel ▸ Python Environments ▸ Python 3.12 (`/usr/local/bin/python`)*.
+5. **Check the kernel** (top right) says *Python 3.12*. If VS Code asks you to pick one, choose *Python 3.12 (`/usr/local/bin/python`)*. Two Simuground pages open in your browser too (ports 8000 and 8001).
 6. **Run the notebook from the top.** In Part 1.3, type the **passphrase** your host announces: it unlocks the shared keys.
 
 ## Keys
@@ -130,6 +130,8 @@ The diagrams render in JupyterLab 4.1+ and in a Codespace. In a local VS Code, i
 |---|---|
 | The repo shows *404 Not Found* | Accept the GitHub invite from the claim page first. |
 | `ModuleNotFoundError: memorizz`, or no kernels to pick | The setup hasn't finished. Wait for `✓ Setup complete.`, then pick *Python 3.12*. |
+| *Running cells with 'Python 3.11.2' requires the ipykernel package* | Wrong Python. Click the kernel name (top right) ▸ *Select Another Kernel* ▸ *Python Environments* ▸ *Python 3.12 (`/usr/local/bin/python`)*. Don't install anything. |
+| The Simuground pages didn't open | Your browser may have blocked them. Click the globe next to port 8000 or 8001 in the **Ports** panel, or open [/simuground/watch](https://platform.memorizz.dev/simuground/watch). |
 | `OPENAI_API_KEY is required` | Unlock the workshop keys in Part 1.3 with the passphrase. |
 | The agent says it can't browse after Part 4 | Name the tool in your prompt (`open_web_page`), or use a new `memory_id`. |
 | Voice says `ready: False` | Unlock the workshop keys, or carry on: the notebook falls back to OpenAI voice. |

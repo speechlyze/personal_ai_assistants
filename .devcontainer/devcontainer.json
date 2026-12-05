@@ -47,9 +47,11 @@
   },
 
   "postCreateCommand": "bash .devcontainer/postCreate.sh",
-  "postStartCommand": "bash .devcontainer/postStart.sh",
+  // After VS Code connects, not before: VS Code opens a port's page only when it
+  // sees the port start listening, so pages started earlier never open.
+  "postAttachCommand": "bash .devcontainer/postAttach.sh",
 
-  // 8000 and 8001 are tiny redirect pages started by postStart.sh: they open the
+  // 8000 and 8001 are tiny redirect pages started by postAttach.sh: they open the
   // Simuground (watch the world) and your agent's own page in new tabs.
   // 8765 is the local MemoRizz playground, started from the notebook (Part 3.9).
   "forwardPorts": [8000, 8001, 8765],
@@ -74,6 +76,14 @@
       ],
       "settings": {
         "python.defaultInterpreterPath": "/usr/local/bin/python",
+        // The image also has Debian's own Python 3.11, with none of the workshop's
+        // packages. Hide it so notebooks start on Python 3.12 (/usr/local/bin/python).
+        "jupyter.kernels.excludePythonEnvironments": [
+          "/usr/bin/python3.11",
+          "/bin/python3.11",
+          "/usr/bin/python3",
+          "/bin/python3"
+        ],
         "jupyter.notebookFileRoot": "${workspaceFolder}",
         "workbench.colorTheme": "Default Dark Modern",
         "files.exclude": {

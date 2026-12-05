@@ -3,7 +3,7 @@
 #   sentry     → Sentry export (Part 6)
 #   filesystem → FAISS vector search for the filesystem memory store (Part 3)
 #   ui         → the local MemoRizz playground (Part 3.8)
-memorizz[voice,sentry,filesystem,ui]>=0.17.31
+memorizz[voice,sentry,filesystem,ui]>=0.17.34
 
 # Tables of your agent's memory (wu.memory_frame, wu.memory_records)
 pandas>=2.0

@@ -1,7 +1,8 @@
 """Two tiny pages that send the browser to the Simuground.
 
 Codespaces opens a browser tab for a forwarded port marked ``openBrowser``.
-These pages use that to open the Simuground when the codespace starts:
+postAttach.sh starts them after VS Code connects, so it sees the ports open
+and opens the Simuground:
 
   port 8000 → the Simuground itself (watch every attendee's agent live)
   port 8001 → your agent's page (talk to it, see who it met; asks for your key)

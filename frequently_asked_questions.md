@@ -79,7 +79,7 @@ No. `send_intro_message` writes to `outbox.json` in this folder. The point is th
 
 ### 13. The Simuground tabs didn't open
 
-Your browser may have blocked them. Open the **Ports** panel and click the globe next to *Simuground · watch the world* (8000) or *Simuground · your agent* (8001), or go straight to <https://platform.memorizz.dev/simuground/watch>. The launch pages' log is `/tmp/simuground-launchpad.log`; restart them with `bash .devcontainer/postStart.sh`.
+Your browser may have blocked them. Open the **Ports** panel and click the globe next to *Simuground · watch the world* (8000) or *Simuground · your agent* (8001), or go straight to <https://platform.memorizz.dev/simuground/watch>. The launch pages' log is `/tmp/simuground-launchpad.log`; restart them with `bash .devcontainer/postAttach.sh`.
 
 ### 14. Can I use another model?
 

@@ -8,7 +8,7 @@ python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 
 echo "▸ Registering the notebook kernel…"
-python -m ipykernel install --user --name python3 --display-name "Python 3 (workshop)" >/dev/null
+python -m ipykernel install --user --name python3 --display-name "Python 3.12 (workshop)" >/dev/null
 
 python - <<'PY'
 import memorizz
@@ -18,8 +18,8 @@ PY
 cat <<'EOF'
 
 ✓ Setup complete.
-  • Open personal_networking_agent_student.ipynb from the Explorer and pick the "Python 3" kernel
-    (/usr/local/bin/python). The answer key is personal_networking_agent_complete.ipynb.
+  • Open personal_networking_agent_student.ipynb from the Explorer. Its kernel is
+    Python 3.12 (/usr/local/bin/python); if VS Code asks, pick that one. The answer key is personal_networking_agent_complete.ipynb.
   • Each TODO is explained, with its solution, in docs/todoN.md.
   • Keys: bring TAVILY_API_KEY (app.tavily.com, coupon TECHLETES).
     Part 1.3 unlocks the workshop's OpenAI and LiveKit keys (and backup Tavily and Sentry keys)

@@ -921,8 +921,8 @@ def livekit_call_url(details: Dict[str, Any]) -> str:
 def next_weekday(day: str = "Thursday", today: Optional[Any] = None) -> str:
     """The next ``day`` after today as a calendar date, e.g. "Thursday 10 December".
 
-    Agents can't see a calendar (MemoRizz doesn't tell the model today's date),
-    so the notebook says dates as dates, never "next Thursday"."""
+    The notebook's scripted turns name the date this way, so every run tells
+    the agent the same date the event brief in 3.8 uses."""
     from datetime import date, timedelta
 
     names = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"]
@@ -960,19 +960,6 @@ def wait_for_meetings(cloud: Any, minutes: float = 2.0) -> Dict[str, Any]:
     if waited:
         print()
     return met
-
-
-# LiveKit 1.9 logs a deprecation for an argument MemoRizz 0.17.33 still passes
-# (preemptive_generation). It's harmless; hide that one line, nothing else.
-import logging as _logging
-
-
-class _HideLiveKitDeprecation(_logging.Filter):
-    def filter(self, record: Any) -> bool:
-        return "preemptive_generation is deprecated" not in record.getMessage()
-
-
-_logging.getLogger("livekit.agents").addFilter(_HideLiveKitDeprecation())
 
 
 # --------------------------------------------------------------------------

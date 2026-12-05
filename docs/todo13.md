@@ -16,7 +16,7 @@ Set the flags on the three tools:
 
 The table printed by `wu.show_capabilities(...)` is the loop's own view of your declarations.
 
-> 💡 An undeclared function counts as Tier 1: MemoRizz assumes it might change something. Look at `open_web_page` in the table — MemoRizz's own web tools don't declare themselves read-only, so they count as Tier 1 too. That's why a prospect that needs to browse arrives as Tier 1, and only runs by itself at `high`. Declaring a tool read-only is a promise — keep it.
+> 💡 An undeclared function counts as Tier 1: MemoRizz assumes it might change something. Look at `open_web_page` in the table: MemoRizz's own web tools declare themselves read-only, so they're Tier 0, and a step that only searches and reads can run by itself at `medium`. Declaring a tool read-only is a promise — keep it.
 
 ## ✅ Solution
 
